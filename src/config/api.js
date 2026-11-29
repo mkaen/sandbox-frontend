@@ -243,7 +243,10 @@ function attachAuthInterceptor(api) {
             if (isRefreshing) {
                 return new Promise((resolve, reject) => {
                     failedQueue.push({ resolve, reject });
-                }).then(() => api(originalRequest));
+                }).then(() => {
+                    originalRequest._retry = true;
+                    return api(originalRequest);
+                });
             }
 
             originalRequest._retry = true;
@@ -251,7 +254,7 @@ function attachAuthInterceptor(api) {
 
             try {
                 const { useAuthStore } = await import('@/features/auth/authStore');
-                const refreshed = await useAuthStore().refreshToken();
+                const refreshed = await useAuthStore().refreshAccessToken();
 
                 if (!refreshed) {
                     throw error;
