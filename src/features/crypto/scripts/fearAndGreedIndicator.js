@@ -17,9 +17,9 @@ const GAUGE_MIDPOINT = 50;
 function parseHexColor(hex) {
     const normalized = hex.replace('#', '');
     return [
-        parseInt(normalized.slice(0, 2), 16),
-        parseInt(normalized.slice(2, 4), 16),
-        parseInt(normalized.slice(4, 6), 16),
+        Number.parseInt(normalized.slice(0, 2), 16),
+        Number.parseInt(normalized.slice(2, 4), 16),
+        Number.parseInt(normalized.slice(4, 6), 16),
     ];
 }
 
@@ -70,16 +70,21 @@ function formatAxisLabel(axisValue) {
     return `{tick${axisValue}|${axisValue}}`;
 }
 
+function getAxisLabelAlign(tickValue) {
+    if (tickValue === GAUGE_MIDPOINT) return 'center';
+    if (tickValue < GAUGE_MIDPOINT) return 'right';
+    return 'left';
+}
+
 function buildAxisLabelRich() {
     const rich = {};
 
     for (const tickValue of GAUGE_TICK_VALUES) {
         const styleKey = `tick${tickValue}`;
-        const isMidpoint = tickValue === GAUGE_MIDPOINT;
 
         rich[styleKey] = {
             width: AXIS_LABEL_BOX_WIDTH,
-            align: isMidpoint ? 'center' : tickValue < GAUGE_MIDPOINT ? 'right' : 'left',
+            align: getAxisLabelAlign(tickValue),
             color: gaugeColorAt(tickValue / 100),
         };
     }
