@@ -176,9 +176,10 @@ function processQueue(error) {
     failedQueue = [];
 }
 
-function requestUrlIncludes(config, endpoints) {
+function requestPathIsOneOf(config, endpoints) {
     const url = config?.url || '';
-    return endpoints.some((endpoint) => url.includes(endpoint));
+    const path = url.split('?')[0].split('#')[0];
+    return endpoints.includes(path);
 }
 
 function shouldSkipAuthRefresh(config) {
@@ -186,7 +187,7 @@ function shouldSkipAuthRefresh(config) {
         return true;
     }
 
-    return requestUrlIncludes(config, AUTH_ENDPOINTS_WITHOUT_REFRESH);
+    return requestPathIsOneOf(config, AUTH_ENDPOINTS_WITHOUT_REFRESH);
 }
 
 function readNotificationCode(error) {
@@ -213,7 +214,7 @@ function shouldSkipErrorToast(error) {
         return true;
     }
 
-    return status === 401 && !requestUrlIncludes(config, USER_FACING_AUTH_ENDPOINTS);
+    return status === 401 && !requestPathIsOneOf(config, USER_FACING_AUTH_ENDPOINTS);
 }
 
 function attachErrorToastInterceptor(api) {
@@ -242,7 +243,10 @@ function attachAuthInterceptor(api) {
             if (isRefreshing) {
                 return new Promise((resolve, reject) => {
                     failedQueue.push({ resolve, reject });
-                }).then(() => api(originalRequest));
+                }).then(() => {
+                    originalRequest._retry = true;
+                    return api(originalRequest);
+                });
             }
 
             originalRequest._retry = true;
@@ -250,7 +254,7 @@ function attachAuthInterceptor(api) {
 
             try {
                 const { useAuthStore } = await import('@/features/auth/authStore');
-                const refreshed = await useAuthStore().refreshToken();
+                const refreshed = await useAuthStore().refreshAccessToken();
 
                 if (!refreshed) {
                     throw error;
@@ -283,8 +287,10 @@ export function setupAuthInterceptors() {
     authInterceptorsAttached = true;
     attachErrorToastInterceptor(authApi);
     attachErrorToastInterceptor(userApi);
+    attachErrorToastInterceptor(cryptoApi);
     attachAuthInterceptor(authApi);
     attachAuthInterceptor(userApi);
+    attachAuthInterceptor(cryptoApi);
 }
 
 setupAuthInterceptors();
