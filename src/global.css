@@ -322,7 +322,24 @@ code {
     border-right-color: var(--border);
   }
 }
-/* PrimeVue sets `top: 20px` as an inline style, so !important is needed to override it. */
+/* PrimeVue sets position offsets as inline styles, so !important is needed to override them. */
 .p-toast-top-right {
   top: 125px !important; /* headeri kõrgus + väike varu */
+}
+
+.p-toast-message {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .p-toast-top-right {
+    top: 5.5rem !important;
+    right: 0.75rem !important;
+    left: 0.75rem !important;
+    width: auto !important;
+  }
+
+  .p-toast-top-right .p-toast-message-content {
+    padding: 0.5rem 0.625rem;
+  }
 }
