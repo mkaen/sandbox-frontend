@@ -27,7 +27,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { SHOW_MAX_PAGINATION_PAGES } from '@/constants/enums';
+import { SHOW_MAX_PAGINATION_PAGES } from '@/constants/constants';
 
 const props = defineProps({
     currentPage: {

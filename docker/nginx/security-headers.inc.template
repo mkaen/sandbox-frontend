@@ -1,0 +1,8 @@
+# Included per location: nginx drops inherited add_header directives when a location defines its own.
+# style-src needs 'unsafe-inline' because PrimeVue themes inject <style> elements at runtime.
+# img-src allows coin-images.coingecko.com because crypto asset thumbnails are CoinGecko URLs returned by the backend.
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com; font-src 'self' data:; connect-src 'self' ${API_ORIGIN}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;

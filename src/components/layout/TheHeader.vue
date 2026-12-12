@@ -8,12 +8,16 @@
         <img :src=mkSandboxLogo alt="MK Sandbox Logo" width="80" height="65">
         </RouterLink>
 
-        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-1 justify-content-center mb-md-0">
           <li v-if="userStore.hasRole(ROLES.ADMIN)">
-            <RouterLink to="/users" class="nav-link px-2 link-body-emphasis">{{ t('USERS') }}</RouterLink>
+            <RouterLink to="/users" class="header-nav-link px-2" :class="{ 'header-nav-link--active': route.path === '/users' }">
+              {{ t('USERS') }}
+            </RouterLink>
           </li>
           <li>
-            <RouterLink to="/crypto" class="nav-link px-2 link-body-emphasis">{{ t('CRYPTO.VALUE') }}</RouterLink>
+            <RouterLink to="/crypto" class="header-nav-link px-2" :class="{ 'header-nav-link--active': route.path === '/crypto' }">
+              {{ t('CRYPTO.VALUE') }}
+            </RouterLink>
           </li>
         </ul>
 
@@ -45,8 +49,6 @@
             >
           </a>
           <ul class="dropdown-menu text-small">
-            <li><a class="dropdown-item" href="#">New project...</a></li>
-            <li><a class="dropdown-item" href="#">Settings</a></li>
             <li>
               <RouterLink class="dropdown-item" :to="`/user-profile/${userStore.id}`">
                 {{ t('PROFILE') }}
@@ -65,8 +67,8 @@
           <HeaderLoginButton class="btn dropdown-toggle" type="button" :label="currentLanguageValue" data-bs-toggle="dropdown" aria-expanded="false"/>
           
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" @click="setLocale(Language.ENG)">ENG</a></li>
-            <li><a class="dropdown-item" @click="setLocale(Language.EST)">EST</a></li>
+            <li><a class="dropdown-item" @click="setLocale(LANGUAGE.ENG)">ENG</a></li>
+            <li><a class="dropdown-item" @click="setLocale(LANGUAGE.EST)">EST</a></li>
           </ul>
         </div>
       </div>
@@ -74,7 +76,7 @@
 </template>
 
 <script setup>
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import mkSandboxLogo from '@/assets/mk-sandbox-icon.svg'
 import { useUserStore } from '@/features/users/userStore';
 import { useAuthStore } from '@/features/auth/authStore';
@@ -83,11 +85,12 @@ import { storeToRefs } from 'pinia';
 import HeaderLoginButton from '@/components/buttons/HeaderLoginButton.vue';
 import defaultProfileImage from '@/assets/icons/user.png';
 import { useI18n } from 'vue-i18n';
-import { Language } from '@/constants/enums.js';
-import { ROLES, LOCALE_STORAGE_KEY } from '@/constants/constants.js'
+import { LANGUAGE, ROLES } from '@/constants/enums.js';
+import { LOCALE_STORAGE_KEY } from '@/constants/constants.js'
 
 const { t, locale } = useI18n()
 
+const route = useRoute();
 
 const userStore = useUserStore();
 const authStore = useAuthStore();
@@ -115,6 +118,7 @@ watch(profileImage, () => {
 const currentLanguageValue = computed(() => locale.value)
 
 const setLocale = (lang) => {
+  console.log(currentPath)
   locale.value = lang
   localStorage.setItem(LOCALE_STORAGE_KEY, lang)
 }
@@ -138,5 +142,26 @@ const setLocale = (lang) => {
 
 .dropdown-item:hover {
   cursor: pointer;
+}
+
+.header-nav-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text-h);
+}
+
+.header-nav-link--active {
+  color: white;
+  border-bottom: double white 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-nav-link {
+    transition: color 0.2s ease, transform 0.4s ease;
+  }
+
+  .header-nav-link:hover {
+    transform: translateY(-1px) scale(1.2);
+  }
 }
 </style>

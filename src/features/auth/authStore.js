@@ -66,18 +66,14 @@ export const useAuthStore = defineStore('auth', {
                 return false;
             }
         },
-        async refreshToken() {
+        async refreshAccessToken() {
             try {
                 const response = await authApi.post('/refresh', null, {
                     skipAuthRefresh: true,
                     skipErrorToast: true,
                 });
                 if (response.status === 200) {
-                    const userData = response.data;
-                    userStore().setUser(userData);
-                    ensureCorrelationId();
-                    startSession();
-                    await applyProfileImage(userData.id);
+                    userStore().setUser(response.data);
                     return true;
                 }
                 return false;
@@ -85,6 +81,16 @@ export const useAuthStore = defineStore('auth', {
                 console.error('Refresh token failed', error);
                 return false;
             }
+        },
+        async refreshToken() {
+            const refreshed = await this.refreshAccessToken();
+            if (!refreshed) {
+                return false;
+            }
+            ensureCorrelationId();
+            startSession();
+            await applyProfileImage(userStore().id);
+            return true;
         },
         async logout() {
             try {

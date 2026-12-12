@@ -13,12 +13,12 @@
             />
             <div class="users-header">
                 <span>{{ t('NAME') }} 
-                    <button type="button" class="sort-button" :aria-label="t('SORT_BY_SELECTOR')" @click="orderBy(SortBy.LAST_NAME)">
+                    <button type="button" class="sort-button" :aria-label="t('SORT_BY_SELECTOR')" @click="orderBy(SORT_BY.LAST_NAME)">
                         <img :src="sortButton" alt=""/>
                     </button>
                 </span>
                 <span class="users-header-email">{{ t('EMAIL') }} 
-                    <button type="button" class="sort-button" :aria-label="t('SORT_BY_SELECTOR')" @click="orderBy(SortBy.EMAIL)">
+                    <button type="button" class="sort-button" :aria-label="t('SORT_BY_SELECTOR')" @click="orderBy(SORT_BY.EMAIL)">
                         <img :src="sortButton" alt=""/>
                     </button>
                 </span>
@@ -54,9 +54,9 @@
 import UsersFilter from '@/features/users/UsersFilter.vue';
 import UsersItem from '@/features/users/UsersItem.vue';
 import UsersPagination from './UsersPagination.vue';
-import { DEFAULT_PAGINATION_PAGE_SIZE, FIRST_PAGINATION_PAGE } from '@/constants/enums';
+import { DEFAULT_PAGINATION_PAGE_SIZE, FIRST_PAGINATION_PAGE } from '@/constants/constants';
 import sortButton from '@/assets/icons/arrows-down-up.svg'
-import { SortType, SortBy } from '@/constants/enums.js';
+import { SORT_TYPE, SORT_BY } from '@/constants/enums.js';
 import { onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useUserStore } from './userStore.js';
@@ -90,7 +90,7 @@ function setFilterValues(filterBy) {
 
 function orderBy(type) {
     filterValues.sortBy = type;
-    filterValues.sortOrder = !filterValues.sortOrder || filterValues.sortOrder === SortType.DESC ? SortType.ASC : SortType.DESC;
+    filterValues.sortOrder = !filterValues.sortOrder || filterValues.sortOrder === SORT_TYPE.DESC ? SORT_TYPE.ASC : SORT_TYPE.DESC;
     filterValues.page = FIRST_PAGINATION_PAGE;
     loadUsers();
 };
