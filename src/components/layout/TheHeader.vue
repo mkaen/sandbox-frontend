@@ -118,7 +118,6 @@ watch(profileImage, () => {
 const currentLanguageValue = computed(() => locale.value)
 
 const setLocale = (lang) => {
-  console.log(currentPath)
   locale.value = lang
   localStorage.setItem(LOCALE_STORAGE_KEY, lang)
 }
