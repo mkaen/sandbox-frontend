@@ -46,7 +46,39 @@ export const preset = definePreset(Lara, {
           item: {
             color: "var(--p-color-blue-600)",
           }
-        }
+        },
+        toast: {
+          root: {
+            width: "min(19rem, calc(100vw - 1.5rem))",
+            borderRadius: "10px",
+            borderWidth: "0 0 0 4px",
+          },
+          icon: {
+            size: "1rem",
+          },
+          content: {
+            padding: "0.5rem 0.75rem",
+            gap: "0.375rem",
+          },
+          text: {
+            gap: "0.125rem",
+          },
+          summary: {
+            fontSize: "0.875rem",
+            fontWeight: "600",
+          },
+          detail: {
+            fontSize: "0.8125rem",
+            fontWeight: "400",
+          },
+          closeButton: {
+            width: "1.5rem",
+            height: "1.5rem",
+          },
+          closeIcon: {
+            size: "0.75rem",
+          },
+        },
     },
     semantic: {
       primary: {
