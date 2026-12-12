@@ -4,6 +4,7 @@ import { authApi, setCorrelationId, ensureCorrelationId } from '@/config/api';
 import { useUserStore } from '@/features/users/userStore';
 import { startSession, stopSession } from '@/composables/sessionManager';
 import defaultProfileImage from '@/assets/icons/user.png';
+import { showApiErrorToast } from '@/utils/toastUtils';
 
 function userStore() {
     return useUserStore();
@@ -26,11 +27,12 @@ export const useAuthStore = defineStore('auth', {
             try {
                 const response = await authApi.post('/login', payload);
                 if (response.status === 200) {
-                    const userData = response.data;
-                    userStore().setUser(userData);
+                    if (!(await this.confirmSessionCookies('login'))) {
+                        return false;
+                    }
                     setCorrelationId();
                     startSession();
-                    await applyProfileImage(userData.id);
+                    await applyProfileImage(userStore().id);
                     return true;
                 }
                 return false;
@@ -47,7 +49,9 @@ export const useAuthStore = defineStore('auth', {
                 const response = await authApi.post('/register', payload);
                 if (response.status === 201) {
                     const userData = response.data;
-                    userStore().setUser(userData);
+                    if (!(await this.confirmSessionCookies('register'))) {
+                        return false;
+                    }
                     setCorrelationId();
                     startSession();
                     if (image && userData.id) {
@@ -65,6 +69,16 @@ export const useAuthStore = defineStore('auth', {
                 console.error(detail, notificationCode);
                 return false;
             }
+        },
+        // Login/register responses carry user data even when the browser refuses to store
+        // the session cookies (e.g. Safari ITP with a cross-site API), so verify them with a refresh.
+        async confirmSessionCookies(action) {
+            if (await this.refreshAccessToken()) {
+                return true;
+            }
+            console.error(`Session cookies were not accepted after ${action}`);
+            showApiErrorToast('SESSION_NOT_ESTABLISHED');
+            return false;
         },
         async refreshAccessToken() {
             try {

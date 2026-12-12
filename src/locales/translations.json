@@ -42,6 +42,7 @@
         "LAST_NAME_LENGTH": "Perekonnanimi peab olema {min}-{max} tähemärki",
         "LOGIN_FAILED": "Sisselogimine ebaõnnestus! Vale email või parool",
         "PAGE_NOT_FOUND": "Lehte ei leitud - 404",
+        "SESSION_NOT_ESTABLISHED": "Sessiooni ei õnnestunud luua. Sinu brauser võib blokeerida küpsiseid.",
         "PAGE_NOT_FOUND_CONTENT": "Midagi läks valesti. Palun kontrolli URL'i ja proovi uuesti.",
         "PASSWORD": {
             "INVALID_LENGTH": "Parooli pikkuse vahemik peab olema vähemalt {min} sümbolit",

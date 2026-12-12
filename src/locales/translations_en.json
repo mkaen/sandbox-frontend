@@ -42,6 +42,7 @@
         "LAST_NAME_LENGTH": "Last name must be between {min} and {max} characters",
         "LOGIN_FAILED": "Login failed! \nInvalid email or password",
         "PAGE_NOT_FOUND": "Page not found - 404",
+        "SESSION_NOT_ESTABLISHED": "Could not start a session. Your browser may be blocking cookies.",
         "PAGE_NOT_FOUND_CONTENT": "Something went wrong. Please check URL and try again.",
         "PASSWORD": {
             "INVALID_LENGTH": "Password length must be at least {min} symbols",
