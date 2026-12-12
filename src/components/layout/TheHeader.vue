@@ -67,8 +67,8 @@
           <HeaderLoginButton class="btn dropdown-toggle" type="button" :label="currentLanguageValue" data-bs-toggle="dropdown" aria-expanded="false"/>
           
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" @click="setLocale(Language.ENG)">ENG</a></li>
-            <li><a class="dropdown-item" @click="setLocale(Language.EST)">EST</a></li>
+            <li><a class="dropdown-item" @click="setLocale(LANGUAGE.ENG)">ENG</a></li>
+            <li><a class="dropdown-item" @click="setLocale(LANGUAGE.EST)">EST</a></li>
           </ul>
         </div>
       </div>
@@ -85,8 +85,8 @@ import { storeToRefs } from 'pinia';
 import HeaderLoginButton from '@/components/buttons/HeaderLoginButton.vue';
 import defaultProfileImage from '@/assets/icons/user.png';
 import { useI18n } from 'vue-i18n';
-import { Language } from '@/constants/enums.js';
-import { ROLES, LOCALE_STORAGE_KEY } from '@/constants/constants.js'
+import { LANGUAGE, ROLES } from '@/constants/enums.js';
+import { LOCALE_STORAGE_KEY } from '@/constants/constants.js'
 
 const { t, locale } = useI18n()
 
