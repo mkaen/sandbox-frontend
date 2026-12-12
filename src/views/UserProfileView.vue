@@ -236,9 +236,8 @@ import { useAuthStore } from '@/features/auth/authStore';
 import ConfirmationButton from '@/components/buttons/ConfirmationButton.vue';
 import { useRoute, useRouter } from 'vue-router';
 import { computed, onUnmounted, reactive, ref, watch } from 'vue';
+import { ROLES, PROFILE_IMAGE_CHANGE } from '@/constants/enums'
 import {
-    ROLES,
-    PROFILE_IMAGE_CHANGE,
     FIRST_NAME_LENGTH_MIN,
     FIRST_NAME_LENGTH_MAX,
     LAST_NAME_LENGTH_MIN,

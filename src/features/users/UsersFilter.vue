@@ -37,7 +37,7 @@
                 aria-expanded="false"
                 />
                 <ul class="dropdown-menu dropdown-menu-end pagination-dropdown-menu">
-                    <li v-for="size in PaginationPageSize" :key="size">
+                    <li v-for="size in PAGINATION_PAGE_SIZE" :key="size">
                         <button class="dropdown-item pagination-dropdown-item" type="button" @click="setPaginationSize(size)">{{ size }}</button>
                     </li>
                 </ul>
@@ -49,8 +49,8 @@
 
 <script setup>
 import HeaderLoginButton from '@/components/buttons/HeaderLoginButton.vue';
-import { PaginationPageSize, DEFAULT_PAGINATION_PAGE_SIZE } from '@/constants/enums';
-import { ROLES } from '@/constants/constants';
+import { PAGINATION_PAGE_SIZE, ROLES } from '@/constants/enums';
+import { DEFAULT_PAGINATION_PAGE_SIZE } from '@/constants/constants';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 

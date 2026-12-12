@@ -21,7 +21,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { ROLES } from '@/constants/constants';
+import { ROLES } from '@/constants/enums';
 import profileIcon from '@/assets/icons/profile_eye_icon.svg'
 
 const { t } = useI18n();

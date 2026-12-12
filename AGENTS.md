@@ -46,7 +46,7 @@ Vue 3 (Composition API, `<script setup>`), Vite, Pinia, Vue Router, Axios, Boots
 ```
 src/
 ├── config/          # env, axios clients
-├── constants/       # shared constants (lengths, roles, session)
+├── constants/       # shared constants (lengths, session) and enums (roles, language, sort)
 ├── composables/     # reusable behaviour (e.g. session timer)
 ├── utils/           # pure helpers (validation, formatter, image file checks)
 ├── components/      # shared UI: layout, ui, buttons, modals
@@ -63,7 +63,7 @@ src/
 - A feature owns its UI, store, and domain logic: `features/<name>/`.
 - Shared UI lives under `components/`, not inside a feature.
 - Configuration (URLs, axios) lives under `config/`, not in a store or view.
-- Constants (lengths, roles, enums) live in `constants/constants.js` — do not hardcode magic numbers in forms.
+- Fixed value sets (roles, language, sort, sentiment, …) live in `constants/enums.js`. Single values (lengths, pagination defaults, session/refresh times) live in `constants/constants.js` — do not hardcode magic numbers in forms. Env-backed values are parsed in `config/env.js` and re-exported from `constants.js` when they act as app constants.
 - The router stays central: `router/index.js`. Do not add per-feature route files until the app actually needs them.
 - New code goes in an existing folder. Add a new folder only when no current role covers it.
 

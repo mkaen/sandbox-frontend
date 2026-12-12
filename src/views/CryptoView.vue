@@ -21,7 +21,8 @@ import { useToast } from '@/utils/toastUtils';
 import { cryptoApi } from '@/config/api';
 import { onBeforeMount, reactive, ref } from 'vue';
 import PopularAssetsTable from '@/features/crypto/PopularAssetsTable.vue';
-import { SENTIMENT, POPULAR_ASSET_MANUAL_REFRESH_TIME, FEAR_AND_GREED_INDEX_REFRESH_TIME } from '@/constants/constants';
+import { SENTIMENT } from '@/constants/enums';
+import { POPULAR_ASSET_MANUAL_REFRESH_TIME, FEAR_AND_GREED_INDEX_REFRESH_TIME } from '@/constants/constants';
 import FearAndGreedIndex from '@/features/crypto/FearAndGreedIndex.vue';
 
 const {t} = useI18n();

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ROLES } from '@/constants/constants';
+import { ROLES } from '@/constants/enums';
 import { userApi } from '@/config/api';
 
 let managedProfileImageUrl = null

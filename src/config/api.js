@@ -1,11 +1,11 @@
 import axios from 'axios';
-import { API_HOST, API_PORT } from './env.js';
+import { API_PROTOCOL, API_HOST, API_PORT } from './env.js';
 import { generateUuid } from '../utils/index.js';
 import { showApiErrorToast } from '../utils/toastUtils.js';
 import { buildLoginLocation } from '../router/redirect.js';
 
 
-export const API_BASE_URL = `http://${API_HOST}:${API_PORT}`;
+export const API_BASE_URL = `${API_PROTOCOL}://${API_HOST}:${API_PORT}`;
 
 export const API_PREFIX = {
     user: '/users',

@@ -1,0 +1,32 @@
+# Builds the production image (static bundle served by nginx).
+#
+# Local:      docker compose up --build -d          (values from .env, backend on http://127.0.0.1:8000)
+# Production: docker compose --env-file .env.prod up --build -d
+#             with VITE_API_PROTOCOL=https and the public API host — the browser calls this address,
+#             not the container, so it must be reachable from the user's machine.
+
+name: sandbox-frontend
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_API_PROTOCOL: ${VITE_API_PROTOCOL:-http}
+        VITE_API_HOST: ${VITE_API_HOST:-127.0.0.1}
+        VITE_API_PORT: ${VITE_API_PORT:-8000}
+        VITE_SESSION_LENGTH_MIN: ${VITE_SESSION_LENGTH_MIN:-}
+        VITE_SESSION_LENGTH_REMINDER_BEFORE_END_MIN: ${VITE_SESSION_LENGTH_REMINDER_BEFORE_END_MIN:-}
+        VITE_ASSET_MANUAL_REFRESH_TIME: ${VITE_ASSET_MANUAL_REFRESH_TIME:-}
+        VITE_FEAR_AND_GREED_INDEX_REFRESH_TIME: ${VITE_FEAR_AND_GREED_INDEX_REFRESH_TIME:-}
+    image: sandbox-frontend
+    container_name: sandbox-frontend
+    restart: unless-stopped
+    init: true
+    ports:
+      # Must match an origin in the backend CORS_ORIGINS (default http://localhost:8080).
+      - "${FRONTEND_PORT:-8080}:8080"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
