@@ -21,14 +21,14 @@
           </li>
         </ul>
 
-        <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search" @submit.prevent>
+        <!-- <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search" @submit.prevent>
           <input
             type="search"
             class="form-control"
             :placeholder="`${ t('SEARCH')}...`"
             :aria-label="`${ t('SEARCH')}...`"
           >
-        </form>
+        </form> -->
 
         <div v-if="isAuthenticated" class="dropdown text-end">
           <a
